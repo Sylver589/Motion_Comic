@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<title>Sylver Soul — Chapter 1: Void</title>
+<title>Sylver Soul — Chapter 1: Void — V25</title>
 <!-- V20 micro-pass: longer silhouette fade-in and slightly earlier I-was-nothing clear -->
 <style>
 /* The selected typeface lives in the user's own Fonts/ folder beside this HTML.
@@ -132,16 +132,19 @@
 
 /* The silhouette dissolves into black before this framed shot, so the touch
    panel can be smaller and more comic-like without exposing the source edge. */
-.page2-touch-wrap{position:relative;z-index:4;margin-top:-18svh;background:transparent;padding:3svh 0 clamp(28px,5svh,72px)}
-.page2-touch{position:relative;width:min(67vw,990px);aspect-ratio:3/2;margin:0 auto;overflow:hidden;background:#000;border:1px solid rgba(236,224,211,.58);box-shadow:0 0 0 1px rgba(255,255,255,.025);opacity:var(--touch-panel-alpha,0);will-change:opacity}
-.page2-touch video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 53%;display:block;pointer-events:none}
-.page2-touch-copy{position:absolute;z-index:5;left:6%;top:7%;margin:0;max-width:78%;font:normal 400 clamp(28px,3.2vw,48px)/1.43 var(--narration);letter-spacing:.004em;color:#f1ede6;text-shadow:-.95px 0 rgba(107,195,245,.40),1px 0 rgba(248,141,110,.38),0 0 10px rgba(251,249,242,.48),0 0 19px rgba(244,223,200,.28),0 2px 14px #000;opacity:var(--touch-copy-alpha,0);transform:translateY(var(--touch-copy-y,10px));pointer-events:none;transition:none;will-change:opacity,transform}
+.page2-touch-wrap{position:relative;z-index:4;height:175svh;margin-top:-8svh;background:#000}
+.page2-touch{position:sticky;top:0;height:100svh;width:100vw;margin:0 auto;overflow:hidden;background:#000;opacity:var(--touch-panel-alpha,0);will-change:opacity}
+.page2-touch::before,.page2-touch::after{content:"";position:absolute;left:0;right:0;z-index:2;pointer-events:none}
+.page2-touch::before{top:0;height:24svh;background:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.96) 18%,rgba(0,0,0,.62) 55%,rgba(0,0,0,0) 100%)}
+.page2-touch::after{bottom:0;height:24svh;background:linear-gradient(to top,#000 0%,rgba(0,0,0,.96) 18%,rgba(0,0,0,.62) 55%,rgba(0,0,0,0) 100%)}
+.page2-touch video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;display:block;pointer-events:none}
+.page2-touch-copy{position:absolute;z-index:5;left:9vw;top:17svh;margin:0;max-width:min(54vw,760px);font:normal 400 clamp(31px,3.4vw,50px)/1.43 var(--narration);letter-spacing:.004em;color:#f1ede6;text-shadow:-.95px 0 rgba(107,195,245,.40),1px 0 rgba(248,141,110,.38),0 0 10px rgba(251,249,242,.48),0 0 19px rgba(244,223,200,.28),0 2px 14px #000;opacity:var(--touch-copy-alpha,0);transform:translateY(var(--touch-copy-y,10px));pointer-events:none;transition:none;will-change:opacity,transform}
 
 
 .page2-eye-zone{position:relative;min-height:132svh;padding-top:clamp(260px,38svh,500px);padding-bottom:clamp(150px,22svh,320px);background:#000}
 .page2-eye{position:relative;width:min(58vw,760px);aspect-ratio:1/1;margin-left:auto;margin-right:clamp(6vw,12vw,210px);overflow:hidden;background:#000;border:1px solid rgba(236,224,211,.62);box-shadow:0 0 0 1px rgba(255,255,255,.03)}
 .page2-eye video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;display:block;pointer-events:none}
-.page2-end-space{height:24svh;background:#000}
+.page2-end-space{height:0;background:#000}
 
 @media(max-width:720px){
   .page-two{padding-top:12svh;margin-top:-80svh}
@@ -150,9 +153,9 @@
   .page2-question{max-width:78vw;font-size:clamp(23px,6.2vw,35px)}
   .page2-question.first{right:8vw;left:auto;top:18svh;text-align:right}
   .page2-question.second{left:8vw;right:auto;top:72svh;text-align:left}
-  .page2-touch-wrap{margin-top:-14svh;padding-top:2svh;padding-bottom:4svh}
-  .page2-touch{width:92vw;aspect-ratio:3/2}
-  .page2-touch-copy{left:6%;top:7%;max-width:84%;font-size:clamp(23px,6.2vw,35px)}
+  .page2-touch-wrap{height:165svh;margin-top:-8svh}
+  .page2-touch{height:100svh;width:100vw}
+  .page2-touch-copy{left:7vw;top:16svh;max-width:82vw;font-size:clamp(24px,6.2vw,36px)}
   .page2-eye-zone{min-height:116svh;padding-top:34svh;padding-bottom:20svh}
   .page2-eye{width:74vw;margin-right:5vw}
 }
@@ -162,6 +165,99 @@
 /* Continuation V17: approved V16 framing retained. Silhouette uses a longer
    head-at-top framing, exits earlier, Touch copy returns inside a slightly larger
    panel, and the dead gap before Touch is reduced. Eye spacing is unchanged. */
+
+/* Shared parallax primitives. Ordinary page narration and memory shards do not opt in. */
+.parallax-stage:not(.parallax-fixed){position:sticky;top:0;height:100svh;overflow:hidden}
+.parallax-stage.parallax-fixed{position:fixed}
+.parallax-body{opacity:var(--parallax-body-alpha,0);transform:translateY(var(--parallax-body-y,0px));will-change:opacity,transform}
+/* PAGE 3 — V21 composition restored, V23 pacing refinement. */
+.page-three{position:relative;background:#000;color:var(--ivory);isolation:isolate}
+.page3-breath{position:relative;height:285svh;background:#000;z-index:4}
+.page3-breath-stage{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
+.page3-breath-line{position:absolute;margin:0;width:min(82vw,1100px);text-align:center;font:normal 400 clamp(28px,3.6vw,54px)/1.45 var(--narration);letter-spacing:.002em;color:#f3eee9;text-shadow:-.8px 0 rgba(107,195,245,.30),.85px 0 rgba(248,141,110,.30),0 0 13px rgba(250,240,225,.42);opacity:var(--p3-alpha,0);transform:translateY(var(--p3-y,12px));will-change:opacity,transform;pointer-events:none}
+.page3-breath-line.b1{top:37svh}.page3-breath-line.b2{top:49svh}.page3-breath-line.b3{top:59svh;font-size:clamp(22px,2.7vw,41px);max-width:min(78vw,920px)}
+.page3-memory{position:relative;background:#000;z-index:3;isolation:isolate}
+.page3-dust{position:sticky;top:0;height:100svh;overflow:hidden;z-index:0;pointer-events:none;margin-bottom:-100svh;opacity:.42;mix-blend-mode:screen}
+.page3-dust video{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.08) brightness(.82)}
+.page3-shard-beat{position:relative;height:165svh;z-index:2;background:transparent}
+.page3-shard-stage{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center;pointer-events:none}
+.page3-shard{position:relative;width:min(58vw,880px);aspect-ratio:1/1;flex:0 0 auto;opacity:var(--shard-alpha,0);transform:translateY(var(--shard-y,20px));will-change:opacity,transform}
+.page3-shard video{width:100%;height:100%;object-fit:contain;display:block;mix-blend-mode:screen;filter:contrast(1.08) brightness(1.02)}
+.page3-shard-copy{position:absolute;z-index:3;margin:0;width:min(38vw,560px);font:normal 400 clamp(25px,3vw,46px)/1.42 var(--narration);color:#f2ece6;text-shadow:-.8px 0 rgba(107,195,245,.31),.85px 0 rgba(248,141,110,.30),0 0 12px rgba(250,240,225,.42),0 2px 16px #000;opacity:var(--copy-alpha,0);transform:translateY(var(--copy-y,14px));will-change:opacity,transform}
+.page3-shard-beat.thoughts .page3-shard-stage{justify-content:flex-start;padding-left:5vw}.page3-shard-beat.thoughts .page3-shard-copy{right:7vw;top:43svh;text-align:left}
+.page3-shard-beat.places .page3-shard-stage{justify-content:flex-end;padding-right:4vw}.page3-shard-beat.places .page3-shard-copy{left:6vw;top:42svh;text-align:left}
+.page3-shard-beat.languages{height:168svh}.page3-shard-beat.languages .page3-shard-stage{justify-content:center}.page3-shard-beat.languages .page3-shard{width:min(66vw,980px);margin-top:-5svh}.page3-shard-beat.languages .page3-shard-copy{left:50%;top:76svh;transform:translate(-50%,var(--copy-y,14px));width:min(80vw,900px);text-align:center;font-size:clamp(31px,3.8vw,57px)}
+.page3-crescendo{position:relative;height:190svh;background:#000;z-index:3}
+.page3-crescendo-stage{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
+.page3-falling{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:screen;opacity:var(--fall-alpha,0);filter:contrast(1.1) brightness(.95);pointer-events:none}
+.page3-storm{position:relative;z-index:2;margin:0;width:min(86vw,1200px);text-align:center;font:normal 400 clamp(31px,4vw,62px)/1.35 var(--narration);color:#f5eee8;text-shadow:-.9px 0 rgba(107,195,245,.32),.9px 0 rgba(248,141,110,.31),0 0 14px rgba(250,240,225,.46),0 2px 18px #000;opacity:var(--storm-alpha,0);transform:translateY(var(--storm-y,14px));will-change:opacity,transform}
+.page3-current-end{height:45svh;display:grid;place-items:center;font:10px/1.5 Georgia,serif;letter-spacing:.25em;color:#625d58;background:#000}
+@media(max-width:720px){
+ .page3-breath{height:300svh}.page3-breath-line{width:86vw;font-size:clamp(26px,7vw,40px)}.page3-breath-line.b3{font-size:clamp(21px,5.5vw,30px);width:84vw}
+ .page3-shard-beat{height:170svh}.page3-shard{width:82vw}.page3-shard-copy{width:76vw;font-size:clamp(23px,6vw,34px)}
+ .page3-shard-beat.thoughts .page3-shard-stage{justify-content:flex-start;padding-left:-2vw}.page3-shard-beat.thoughts .page3-shard-copy{right:6vw;top:70svh;text-align:right}
+ .page3-shard-beat.places .page3-shard-stage{justify-content:flex-end;padding-right:-2vw}.page3-shard-beat.places .page3-shard-copy{left:6vw;top:70svh}
+ .page3-shard-beat.languages{height:185svh}.page3-shard-beat.languages .page3-shard{width:92vw}.page3-shard-beat.languages .page3-shard-copy{top:75svh;font-size:clamp(27px,7vw,40px)}
+ .page3-crescendo{height:195svh}.page3-storm{font-size:clamp(29px,7.7vw,45px);width:88vw}
+}
+
+/* V24 targeted overrides (the language shard deliberately inherits V21 unchanged). */
+.page2-eye-zone{min-height:0;padding-bottom:8svh}
+.page3-breath{height:280svh;background:transparent}
+.page3-breath-stage{position:relative;height:100%;overflow:visible;display:block}
+.page3-breath-line{width:min(60vw,920px);font-size:clamp(28px,3.2vw,48px);transform:none;will-change:opacity}
+.page3-breath-line.b1{top:22svh;left:50%;transform:translateX(-50%);text-align:center}
+.page3-breath-line.b2{top:78svh;right:8vw;left:auto;text-align:right}
+.page3-breath-line.b3{top:142svh;left:8vw;right:auto;text-align:left;font-size:inherit;font-size:clamp(28px,3.2vw,48px);max-width:none}
+.page3-breath-line.b4{top:202svh;right:8vw;left:auto;text-align:right;width:min(52vw,760px);font-size:clamp(24px,2.8vw,42px)}
+.page3-memory,.page3-crescendo,.page3-current-end{background:transparent}
+.page3-dust{opacity:var(--dust-alpha,0)}
+/* Extend the first two scrub tracks, not the language track. Full V21 shard sizes. */
+.page3-shard-beat.thoughts,.page3-shard-beat.places{height:230svh}
+.page3-shard-beat.places .page3-shard video{transform:scaleX(-1)}
+/* Feather only the outer 4% of the video, not the face of the glass. */
+.page3-shard-beat:not(.languages) .page3-shard video,.page3-falling{mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent),linear-gradient(to bottom,transparent,#000 4%,#000 96%,transparent);mask-composite:intersect;-webkit-mask-composite:source-in}
+/* Keep the falling render's portrait aspect ratio. A modest increase from V22. */
+.page3-crescendo{height:186svh;margin-top:-8svh}
+.page3-falling{inset:auto;top:50%;left:50%;width:min(72vw,1000px);height:96svh;transform:translate(-50%,-50%);object-fit:contain}
+@media(max-width:720px){
+ .page2-eye-zone{min-height:0;padding-bottom:8svh}
+ .page3-breath-line{width:84vw;font-size:clamp(26px,7vw,40px)}
+ .page3-breath-line.b3{font-size:clamp(26px,7vw,40px)}
+ .page3-breath-line.b4{width:84vw;font-size:clamp(23px,6vw,34px)}
+ .page3-shard-beat.thoughts,.page3-shard-beat.places{height:240svh}
+ .page3-crescendo{height:210svh}.page3-falling{width:90vw;height:86svh}
+}
+
+/* V25: shared free-floating body narration. No extra positional lag. */
+.narration-body{opacity:var(--narration-alpha,var(--beat-alpha,0));will-change:opacity}
+.thought.narration-body{will-change:opacity,transform}
+/* overflow:clip, unlike hidden, does not create a sticky scroll container. */
+.page-two{overflow:clip}
+.page2-touch-wrap{height:280svh;margin-top:-80svh;background:transparent;z-index:4}
+.page2-touch.parallax-stage{width:100%;background:transparent;overflow:hidden;mask-image:linear-gradient(to bottom,transparent,#000 11%,#000 83%,transparent)}
+.page2-touch::before,.page2-touch::after{display:none}
+.page2-touch video{inset:auto;left:50%;top:62%;width:min(100vw,145svh);height:auto;aspect-ratio:1;transform:translate(-50%,-50%);object-fit:contain;mask-image:linear-gradient(to bottom,transparent 0%,#000 12%,#000 78%,transparent 99%),linear-gradient(to right,transparent,#000 5%,#000 95%,transparent);mask-composite:intersect;-webkit-mask-composite:source-in}
+.page2-touch-copy{top:18svh;left:9vw;font-size:clamp(28px,3.2vw,48px)}
+.page2-eye-zone{margin-top:-30svh;padding-top:10svh;background:transparent}
+/* Overlap the unused viewport-length tails of sticky tracks, not their playback spans. */
+.page3-breath{height:210svh}
+.page3-shard-beat + .page3-shard-beat{margin-top:-100svh}
+.page3-crescendo{margin-top:-100svh}
+.page3-shard-beat.languages .page3-shard{margin-top:0;top:-8svh;width:min(66vw,980px,110svh)}
+.page3-shard-beat.languages .page3-shard video{mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent),linear-gradient(to bottom,transparent,#000 4%,#000 96%,transparent);mask-composite:intersect;-webkit-mask-composite:source-in}
+/* Double the actual portrait image, rather than unused container width. */
+.page3-falling{width:108svh;height:192svh;max-width:none;max-height:none}
+.page3-crescendo-stage{mask-image:linear-gradient(to bottom,transparent,#000 7%,#000 93%,transparent)}
+@media(max-width:720px){
+ .page2-touch-wrap{height:280svh;margin-top:-75svh}
+ .page2-touch video{width:min(120vw,145svh);top:53%}
+ .page2-touch-copy{left:7vw;top:16svh;font-size:clamp(24px,6.2vw,36px)}
+ .page2-eye-zone{margin-top:-25svh;padding-top:10svh}
+ .page3-shard-beat.languages .page3-shard{top:-8svh;width:92vw}
+ .page3-falling{width:min(160vw,108svh);height:auto;aspect-ratio:9/16}
+}
+
 </style>
 </head>
 <body>
@@ -189,29 +285,29 @@
 </section>
 <section class="journey" id="journey" aria-label="A wisp of light travels through memories, then disappears">
  <div class="journey-stage"><video id="trail" src="assets/trail.mp4" muted playsinline preload="auto" aria-label="A golden-white wisp travels through the void"></video><div class="media-error" data-video-error="trail">Missing <code>assets/trail.mp4</code></div></div>
- <div class="thought right thought-one"><p class="thought-text">That was the first thing<br>I ever experienced</p></div>
- <div class="thought left thought-bright"><p class="thought-text">It was a <span class="gold">bright</span>, blinding <span class="gold">light</span></p></div>
+ <div class="thought narration-body right thought-one"><p class="thought-text">That was the first thing<br>I ever experienced</p></div>
+ <div class="thought narration-body left thought-bright"><p class="thought-text">It was a <span class="gold">bright</span>, blinding <span class="gold">light</span></p></div>
  <div class="leaf-memory" id="leaf-memory"><video id="leaf" src="assets/leaves.mp4" muted autoplay loop playsinline preload="auto" aria-hidden="true"></video></div>
- <div class="thought right thought-comfort-top"><p class="thought-text">One that filled me with a sense of <span class="gold">home</span></p></div>
- <div class="thought left thought-comfort-bottom"><p class="thought-text">So safe and so <span class="soft-gold">warm</span></p></div>
- <div class="thought right thought-transition"><p class="thought-text">Until…</p></div>
- <div class="thought center thought-loss" aria-hidden="true"><p class="thought-text">&nbsp;</p></div>
+ <div class="thought narration-body right thought-comfort-top"><p class="thought-text">One that filled me with a sense of <span class="gold">home</span></p></div>
+ <div class="thought narration-body left thought-comfort-bottom"><p class="thought-text">So safe and so <span class="soft-gold">warm</span></p></div>
+ <div class="thought narration-body right thought-transition"><p class="thought-text">Until…</p></div>
+ <div class="thought narration-body center thought-loss" aria-hidden="true"><p class="thought-text">&nbsp;</p></div>
 </section>
 <section class="hand-sequence" id="hand-section" aria-label="A ghostly, fractured hand reaches out as the last light disappears">
- <div class="hand-fixed"><video id="hand" src="assets/reach.mp4" muted playsinline preload="auto" aria-label="A traced hand reaching out into darkness"></video><div class="hand-narration" id="hand-narration-second"><p>And I had nothing</p></div><div class="media-error" data-video-error="hand">Missing <code>assets/reach.mp4</code></div></div>
+ <div class="hand-fixed parallax-stage"><video id="hand" src="assets/reach.mp4" muted playsinline preload="auto" aria-label="A traced hand reaching out into darkness"></video><div class="hand-narration parallax-body" id="hand-narration-second"><p>And I had nothing</p></div><div class="media-error" data-video-error="hand">Missing <code>assets/reach.mp4</code></div></div>
 </section>
 <section class="nothing" id="nothing"><div class="nothing-stage"><p><span class="dim">I was</span> nothing</p></div></section>
 
 <section class="page-two" id="page-two" aria-label="Chapter One, Void, continuation">
   <section class="page2-silhouette" id="page2-silhouette" aria-label="Renn floats in the void as questions form">
-    <video class="page2-silhouette-video page2-natural-video" id="silhouette-video" src="assets/Silhouette.mp4" muted playsinline loop preload="auto" aria-label="A silhouette floating in black water"></video>
-    <p class="page2-question first" id="page2-question-one">Where had it gone?</p>
-    <p class="page2-question second" id="page2-question-two">Why had it left me?</p>
+    <video class="page2-silhouette-video page2-natural-video parallax-stage parallax-fixed" id="silhouette-video" src="assets/Silhouette.mp4" muted playsinline loop preload="auto" aria-label="A silhouette floating in black water"></video>
+    <p class="page2-question first parallax-body" id="page2-question-one">Where had it gone?</p>
+    <p class="page2-question second parallax-body" id="page2-question-two">Why had it left me?</p>
   </section>
 
   <section class="page2-touch-wrap" id="page2-touch-wrap" aria-label="A hand reaches toward Renn">
-    <div class="page2-touch">
-      <video class="page2-natural-video" id="touch-video" src="assets/Touch.mp4" muted playsinline loop preload="auto" aria-label="A hand descending toward Renn"></video>
+    <div class="page2-touch parallax-stage">
+      <video class="page2-touch-video" id="touch-video" src="assets/Touch.mp4" muted playsinline loop preload="auto" aria-label="A hand descending toward Renn"></video>
       <p class="page2-touch-copy" id="page2-touch-copy">And why did I feel so…</p>
     </div>
   </section>
@@ -222,6 +318,52 @@
     </div>
   </section>
   <div class="page2-end-space" aria-hidden="true"></div>
+</section>
+
+
+<section class="page-three" id="page-three" aria-label="Renn receives a flood of new knowledge">
+  <div class="page3-dust parallax-stage" aria-hidden="true"><video id="page3-dust-video" src="assets/Dust.mp4" muted loop playsinline preload="auto"></video></div>
+  <section class="page3-breath" id="page3-breath" aria-label="Renn breathes and becomes aware of new knowledge">
+    <div class="page3-breath-stage">
+      <p class="page3-breath-line narration-body b1" id="p3-breath-one">I breathed in.</p>
+      <p class="page3-breath-line narration-body b2" id="p3-breath-two">Once.</p>
+      <p class="page3-breath-line narration-body b3" id="p3-breath-three">Twice.</p>
+      <p class="page3-breath-line narration-body b4" id="p3-breath-four">With each new breath, something new flowed into me.</p>
+    </div>
+  </section>
+
+  <section class="page3-memory" id="page3-memory" aria-label="Fragments of unfamiliar knowledge drift through the void">
+
+    <section class="page3-shard-beat thoughts" data-shard-beat>
+      <div class="page3-shard-stage">
+        <div class="page3-shard"><video class="page3-scrub-video" src="assets/Glass_Shards.mp4" muted playsinline preload="auto" aria-label="A fractured shard containing an unfamiliar figure"></video></div>
+        <p class="page3-shard-copy">Thoughts I’d never had.</p>
+      </div>
+    </section>
+
+    <section class="page3-shard-beat places" data-shard-beat>
+      <div class="page3-shard-stage">
+        <div class="page3-shard"><video class="page3-scrub-video" src="assets/Glass_Shard2.mp4" muted playsinline preload="auto" aria-label="A fractured shard containing an unfamiliar place"></video></div>
+        <p class="page3-shard-copy">Places I’d never been.</p>
+      </div>
+    </section>
+
+    <section class="page3-shard-beat languages" data-shard-beat>
+      <div class="page3-shard-stage">
+        <div class="page3-shard"><video class="page3-scrub-video" src="assets/Glass_Shard3.mp4" muted playsinline preload="auto" aria-label="A fractured shard containing an open book"></video></div>
+        <p class="page3-shard-copy">Languages I’d never known.</p>
+      </div>
+    </section>
+  </section>
+
+  <section class="page3-crescendo" id="page3-crescendo" aria-label="Smaller fragments begin to fall through Renn's awareness">
+    <div class="page3-crescendo-stage">
+      <video class="page3-scrub-video page3-falling" id="page3-falling-video" src="assets/Falling_Shards.mp4" muted playsinline preload="auto" aria-label="Many small glass fragments falling through darkness"></video>
+      <p class="page3-storm" id="page3-storm">Each one beat like a storm in my mind…</p>
+    </div>
+  </section>
+
+  <div class="page3-current-end">END OF CURRENT RENDERED SEQUENCE</div>
 </section>
 
 <footer class="footer">CONTINUE</footer>
@@ -239,7 +381,8 @@ const journey=document.getElementById('journey');
 const trail=document.getElementById('trail');
 const leaf=document.getElementById('leaf');
 const leafPanel=document.getElementById('leaf-memory');
-const thoughts=[...document.querySelectorAll('.thought')];
+const thoughts=[...document.querySelectorAll('.thought.narration-body')];
+const ordinaryNarration=[...document.querySelectorAll('.narration-body:not(.thought)')];
 const lossThought=document.querySelector('.thought-loss');
 const lossCarry=document.getElementById('loss-carry');
 const lossCarryGold=[233,185,117], lossCarryIvory=[241,237,230];
@@ -276,6 +419,11 @@ for(const [name,v] of media){
 }
 updateAssetStatus();
 function sectionProgress(el){const r=el.getBoundingClientRect();return clamp(-r.top/Math.max(1,r.height-vh()));}
+// Shared normal narration envelope, independent of pinned parallax-body text.
+function narrationOpacity(el){
+  const r=el.getBoundingClientRect(),h=vh(),m=r.top+r.height*.5;
+  return smooth(clamp((h*1.04-m)/(h*.29)))*smooth(clamp((m-h*.06)/(h*.24)));
+}
 function visibility(el){
   const b=el.getBoundingClientRect(),middle=b.top+b.height*.5,h=vh();
   return smooth(clamp((h*1.03-middle)/(h*.28)))*smooth(clamp((middle+h*.01)/(h*.28)));
@@ -398,8 +546,14 @@ function changeSpeed(value){
 }
 speedRange.addEventListener('input',()=>changeSpeed(speedRange.value));
 changeSpeed(speedRange.value);
+// Same upward drift and opacity on all parallax body captions, using Reach as reference.
+function setParallaxBody(el,alpha,p){
+  el.style.setProperty('--parallax-body-alpha',alpha.toFixed(3));
+  el.style.setProperty('--parallax-body-y',(-p*19).toFixed(1)+'px');
+}
 function render(){
   request=0;
+  for(const el of ordinaryNarration) el.style.setProperty('--narration-alpha',narrationOpacity(el).toFixed(3));
   const h=vh(),y=window.scrollY,max=Math.max(1,document.documentElement.scrollHeight-h);
   progress.style.width=(100*y/max).toFixed(3)+'%';
   navigation.style.setProperty('--nav-opacity',y>h*.72?'.87':'0');
@@ -430,13 +584,13 @@ function render(){
     const t=thoughts[i];
     const b=t.getBoundingClientRect(),mid=b.top+b.height*.5;
     const delta=clamp((mid-h*.5)/(h*.7),-1,1);
-    let alpha=visibility(t);
+    let alpha=narrationOpacity(t);
     // First narration and first visible wisp share one entrance cue.
     // Neither can lead the other, even as their screen positions differ.
-    if(i===0)alpha*=trailEntrance*smooth(clamp((j-.026)/.032));
+    if(i===0)alpha*=trailEntrance*smooth(clamp((j-.014)/.032));
     // The authored spacing already separates these beats. Do not kill a caption
     // early just because the next one is approaching.
-    t.style.setProperty('--beat-alpha',alpha.toFixed(3));
+    t.style.setProperty('--narration-alpha',alpha.toFixed(3));
     t.style.setProperty('--beat-parallax',(-delta*(reduced?0:110)).toFixed(1)+'px');
   }
   const lb=leafPanel.getBoundingClientRect(),lmid=lb.top+lb.height*.5;
@@ -489,8 +643,7 @@ function render(){
   lossCarry.style.top=(fromY+(targetY-fromY)*easeFlight).toFixed(1)+'px';
   lossCarry.style.opacity=carryAlpha.toFixed(3);
   const secondHandAlpha=smooth(clamp((hp-.47)/.10))*(1-smooth(clamp((hp-.88)/.10)));
-  handNarrSecond.style.setProperty('--hand-text-alpha',secondHandAlpha.toFixed(3));
-  handNarrSecond.style.setProperty('--hand-text-y',(-hp*19).toFixed(1)+'px');
+  setParallaxBody(handNarrSecond,secondHandAlpha,hp);
   const np=sectionProgress(nothing);
   const n=smooth(clamp((np-.035)/.11))*(1-smooth(clamp((np-.61)/.12)));
   nothing.style.setProperty('--nothing-alpha',n.toFixed(3));
@@ -554,27 +707,101 @@ function page2TextState(){
   const silOut=1-smooth(clamp((p-.765)/.135));
   page2SilhouetteVideo.style.setProperty('--silhouette-alpha',(silIn*silOut).toFixed(3));
 
-  page2QuestionOne.style.setProperty('--q-alpha',q1.toFixed(3));
-  page2QuestionOne.style.setProperty('--q-y',((1-q1)*10).toFixed(1)+'px');
-  page2QuestionTwo.style.setProperty('--q-alpha',q2.toFixed(3));
-  page2QuestionTwo.style.setProperty('--q-y',((1-q2)*10).toFixed(1)+'px');
+  setParallaxBody(page2QuestionOne,q1,p);
+  setParallaxBody(page2QuestionTwo,q2,p);
 
-  // Touch returns to a simple comic-panel beat: no parallax hold. The text
-  // is inside the panel and fades with the panel's normal viewport passage.
+  // Transparent, viewport-sticky Touch with natural playback only during the reveal.
   const touchPanel=document.querySelector('.page2-touch');
-  const panelRect=touchPanel.getBoundingClientRect();
-  const panelMid=panelRect.top+panelRect.height*.5;
-  const tIn=smooth(clamp((h*.92-panelMid)/(h*.24)));
-  // V15: one-way reveal. Once Touch has faded in, it stays fully opaque
-  // and simply leaves the viewport naturally with the page. No fade-out.
-  const panelAlpha=tIn;
+  const tp=sectionProgress(document.getElementById('page2-touch-wrap'));
+  const tIn=smooth(clamp(tp/.12));
+  const panelAlpha=tIn*(1-smooth(clamp((tp-.88)/.12)));
   touchPanel.style.setProperty('--touch-panel-alpha',panelAlpha.toFixed(3));
-  page2TouchCopy.style.setProperty('--touch-copy-alpha',tIn.toFixed(3));
-  page2TouchCopy.style.setProperty('--touch-copy-y',((1-tIn)*8).toFixed(1)+'px');
+  const tCopy=tIn*(1-smooth(clamp((tp-.82)/.14)));
+  page2TouchCopy.style.setProperty('--touch-copy-alpha',tCopy.toFixed(3));
+  page2TouchCopy.style.setProperty('--touch-copy-y',(-tp*19).toFixed(1)+'px');
+  const tv=document.getElementById('touch-video');
+  if(panelAlpha>.015){if(tv.paused)tv.play().catch(()=>{});}
+  else if(!tv.paused){tv.pause();if(tp<.1)try{tv.currentTime=0;}catch(e){}}
+
 }
 window.addEventListener('scroll',page2TextState,{passive:true});
 window.addEventListener('resize',page2TextState,{passive:true});
 page2TextState();
+
+
+// PAGE 3 — scroll-scrubbed memory shards using the finished renders only.
+const p3Breath=document.getElementById('page3-breath');
+const p3Dust=document.getElementById('page3-dust-video');
+const p3DustStage=p3Dust.parentElement;
+const p3Page=document.getElementById('page-three');
+const p3ShardBeats=[...document.querySelectorAll('[data-shard-beat]')];
+const p3FallingSection=document.getElementById('page3-crescendo');
+const p3Falling=document.getElementById('page3-falling-video');
+const p3Storm=document.getElementById('page3-storm');
+
+function p3SetScrub(video,progress){
+  if(!video||!video.duration||!Number.isFinite(video.duration))return;
+  if(!video.paused)video.pause();
+  const target=clamp(progress)*Math.max(.01,video.duration-.04);
+  if(video.seeking){video._p3Pending=target;return;}
+  video._p3Pending=null;
+  if(Math.abs(video.currentTime-target)>.025){
+    try{video.currentTime=target;}catch(e){}
+  }
+}
+for(const v of document.querySelectorAll('.page3-scrub-video')){
+  v.addEventListener('seeked',()=>{
+    if(typeof v._p3Pending==='number'){
+      const t=v._p3Pending;v._p3Pending=null;
+      if(Math.abs(v.currentTime-t)>.025){try{v.currentTime=t;}catch(e){}}
+    }
+  });
+}
+
+function p3VisibilityBand(p,start,end,fade=.10){
+  const inn=smooth(clamp((p-start)/fade));
+  const out=1-smooth(clamp((p-end)/fade));
+  return inn*out;
+}
+
+function page3State(){
+  const h=vh();
+  const page=p3Page.getBoundingClientRect();
+  const dustIn=smooth(clamp((h*.98-page.top)/(h*.45)));
+  p3DustStage.style.setProperty('--dust-alpha',(.42*dustIn).toFixed(3));
+  if(page.top<h&&page.bottom>0){if(p3Dust.paused)p3Dust.play().catch(()=>{});}
+  else if(!p3Dust.paused)p3Dust.pause();
+  for(const beat of p3ShardBeats){
+    const p=sectionProgress(beat);
+    const video=beat.querySelector('.page3-scrub-video');
+    const shard=beat.querySelector('.page3-shard');
+    const copy=beat.querySelector('.page3-shard-copy');
+    let scrub=clamp((p-.04)/.90);
+    if(beat.classList.contains('places')) scrub=clamp((p-.015)/.915);
+    p3SetScrub(video,scrub);
+    const sa=p3VisibilityBand(p,0,.88,.12);
+    const ca=p3VisibilityBand(p,.18,.78,.10);
+    shard.style.setProperty('--shard-alpha',sa.toFixed(3));
+    shard.style.setProperty('--shard-y',((1-sa)*18).toFixed(1)+'px');
+    copy.style.setProperty('--copy-alpha',ca.toFixed(3));
+    copy.style.setProperty('--copy-y',((1-ca)*14).toFixed(1)+'px');
+  }
+  if(p3FallingSection){
+    const p=sectionProgress(p3FallingSection);
+    p3SetScrub(p3Falling,clamp(p/.96));
+    const fa=p3VisibilityBand(p,0,.88,.12);
+    const ta=p3VisibilityBand(p,.17,.84,.11);
+    p3Falling.style.setProperty('--fall-alpha',fa.toFixed(3));
+    p3Storm.style.setProperty('--storm-alpha',ta.toFixed(3));
+    p3Storm.style.setProperty('--storm-y',((1-ta)*14).toFixed(1)+'px');
+  }
+}
+let p3Request=0;
+function schedulePage3(){if(!p3Request)p3Request=requestAnimationFrame(()=>{p3Request=0;page3State();});}
+window.addEventListener('scroll',schedulePage3,{passive:true});
+window.addEventListener('resize',schedulePage3,{passive:true});
+for(const v of document.querySelectorAll('.page3-scrub-video'))v.addEventListener('loadedmetadata',schedulePage3);
+page3State();
 
 // Page 1 videos remain scroll-directed; Page 2 videos play naturally while visible.
 render();
