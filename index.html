@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<title>Sylver Soul — Chapter 1: Void — V43</title>
+<title>Sylver Soul — Chapter 1: Void — V55</title>
 <style>
 /* The selected typeface lives in the user's own Fonts/ folder beside this HTML.
    We reference it locally, but do not redistribute font files. */
@@ -39,13 +39,20 @@
 /* Let the trail emerge while the last ripple still crosses the top edge. */
 .journey{position:relative;z-index:6;margin-top:-39svh;height:690svh;min-height:3650px;background:transparent;isolation:isolate}
 .journey-stage{position:sticky;top:0;height:100svh;overflow:hidden;z-index:1;pointer-events:none;background:transparent}
-.journey-stage video,.trail-buffer{position:absolute;left:0;top:0;transform:translate3d(var(--trail-x,0px),var(--trail-y,0px),0);width:var(--trail-width,1200px);height:auto;max-width:none;max-height:none;object-fit:fill;mix-blend-mode:screen;opacity:var(--trail-alpha,0);visibility:hidden;filter:contrast(1.22) brightness(1.02);mask-image:linear-gradient(to right,transparent 0%,#000 9%,#000 91%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 12%,#000 92%,transparent 100%);mask-composite:intersect;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 9%,#000 91%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 12%,#000 92%,transparent 100%);-webkit-mask-composite:source-in;pointer-events:none;will-change:opacity,transform}
-/* Each decoded frame gets its own camera position. Add the two weighted
-   images over black so the glow stays even through the short dissolve. */
-.trail-blend{position:absolute;inset:0;pointer-events:none;isolation:isolate;mix-blend-mode:screen}
-.trail-buffer{visibility:visible;mix-blend-mode:plus-lighter}
-.journey-stage.blending video{opacity:0}
-@media(forced-colors:active){.trail-blend{display:none}.journey-stage.blending video{opacity:var(--trail-alpha,0)}}
+/* A single fixed composition. Only the footage and its opacity change. */
+.journey-stage video{
+ /* Restore the old desktop scale. Hold the low bend above the bottom
+    edge even when the portrait video is taller than the viewport. */
+ position:absolute;left:50%;top:min(78%,calc(42% + 60.3vw));margin:0;
+ width:min(106vw,108svh,max(48vw,56.25svh));height:auto;
+ transform:translate(-50%,-82%);
+ aspect-ratio:9/16;object-fit:contain;display:block;pointer-events:none;
+ mix-blend-mode:screen;opacity:var(--trail-alpha,0);visibility:hidden;
+ filter:contrast(1.22) brightness(1.02);
+ --edges:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 12%,#000 92%,transparent);
+ -webkit-mask-image:var(--edges);mask-image:var(--edges);
+ -webkit-mask-composite:source-in;mask-composite:intersect;
+}
 /* Typesetting as the reader's changing inner monologue. Each thought has its own real scroll distance. */
 .thought{position:absolute;z-index:4;left:0;width:100%;height:auto;display:flex;pointer-events:none;align-items:flex-start;padding:0 clamp(28px,9vw,180px);opacity:var(--beat-alpha,0);transform:translate3d(0,var(--beat-parallax,28px),0);will-change:transform,opacity}
 .thought.left{justify-content:flex-start}.thought.right{justify-content:flex-end}.thought.center{justify-content:center}
@@ -540,7 +547,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
       <video class="page3-scrub-video page3-falling" id="page3-falling-video" src="assets/Falling_Shards.mp4" muted playsinline preload="auto" aria-label="Many small glass fragments falling through darkness"></video>
       <p class="page3-storm hover-text" id="page3-storm">Each beat like a storm in my mind…</p>
       <video class="page3-scribble" id="scribble-video" src="assets/scribble.mp4" muted playsinline loop preload="auto" aria-label="Tangled lines of thought churn in the darkness"></video>
-      <p class="page3-reveal hover-text" id="p3-suddenly">And suddenly</p>
+      <p class="page3-reveal hover-text" id="p3-suddenly">Until Suddenly</p>
       <video class="page3-eye" id="eyes-video" src="assets/Open_Eyes.mp4" muted playsinline preload="auto" aria-label="Renn’s eye opens in the void"></video>
       <p class="page3-reveal hover-text" id="p3-knew">I knew.</p>
     </div>
@@ -596,8 +603,6 @@ const status=document.getElementById('asset-status');
 const reduced=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
 let request=0;
 
-const trailTrack=[[0.52,0.1],[0.52,0.1],[0.52,0.1],[0.51,0.125],[0.501,0.267],[0.512,0.395],[0.534,0.472],[0.559,0.521],[0.582,0.555],[0.616,0.587],[0.674,0.626],[0.712,0.681],[0.666,0.73],[0.575,0.76],[0.474,0.787],[0.379,0.808],[0.304,0.808],[0.245,0.801],[0.203,0.791],[0.185,0.782],[0.203,0.771],[0.305,0.759],[0.5,0.749],[0.665,0.743],[0.748,0.738],[0.758,0.728],[0.718,0.712],[0.62,0.694],[0.506,0.69],[0.455,0.702],[0.44,0.721],[0.443,0.738],[0.44,0.747],[0.43,0.753],[0.428,0.754],[0.428,0.754],[0.428,0.754],[0.428,0.754],[0.428,0.754],[0.428,0.754],[0.428,0.754]];
-let trailLastSize='';
 let autoPlaying=false,autoRaf=0,autoLast=0,autoElapsed=0,autoY=0;
 let speedScreensPerSecond=Number(speedRange.value);
 // Only show diagnostics if an asset is actually missing.
@@ -674,189 +679,40 @@ function presentManualFrame(video){
     setTimeout(settle,160);
   }).catch(settle);
 }
-// The original curve follows the wisp in source coordinates. Advance the
-// camera with the displayed frame, so it never moves ahead of the decoder.
-function trailHeadAt(p){
-  const index=clamp(p)*(trailTrack.length-1),i=Math.min(trailTrack.length-2,Math.floor(index)),t=index-i;
-  const a=trailTrack[i],b=trailTrack[i+1];
-  return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
-}
-const trailFPS=24;
+// Preserve the source timeline from V50 without applying its camera path.
 const trailStart=.065/.92+.018,trailEnd=(.84+.065)/.92;
 const trailSlope=(trailEnd-trailStart)/.84;
-let trailFrame=-1,trailEntry=0,trailFailed=false,trailRequested=false;
-// Local optical displacement of the bright tip in trail.mp4, measured on
-// 405 x 720 frames. First pair is frame 21 -> 22. Used only between poses.
-const tipStep=[[-0.13,35.21],[-0.22,28.25],[-0.11,21.65],[0.23,18.08],[0.45,17.12],[0.66,15.75],[0.85,14.49],[1.07,13.36],[1.2,12.34],[1.34,11.39],[1.44,10.5],[1.52,9.73],[1.6,9.02],[1.62,8.21],[1.68,7.45],[1.72,6.83],[1.74,6.34],[1.76,5.93],[1.82,5.51],[1.9,5.13],[1.9,4.78],[2.07,4.53],[2.15,4.3],[2.17,4.13],[2.2,3.96],[2.21,3.84],[2.26,3.73],[2.39,3.68],[2.64,3.62],[2.91,3.6],[3.24,3.6],[3.54,3.6],[3.76,3.67],[3.84,3.73],[4.03,3.89],[4.03,4.06],[3.6,4.27],[3.35,4.72],[3.2,5.27],[2.74,5.32],[2.16,5.31],[1.46,6.28],[0.66,7.73],[-0.24,7.61],[-1.22,7.66],[-2.26,7.33],[-3.06,6.71],[-3.81,6.08],[-4.77,5.57],[-5.58,5.27],[-6.07,4.93],[-6.31,4.34],[-6.46,3.97],[-6.57,3.56],[-6.57,3.15],[-6.57,2.87],[-6.55,2.62],[-6.49,2.44],[-6.44,2.17],[-6.38,1.96],[-6.3,1.67],[-6.22,1.5],[-6.14,1.26],[-6.05,1.07],[-5.94,0.89],[-5.84,0.7],[-5.69,0.54],[-5.61,0.42],[-5.45,0.29],[-5.34,0.18],[-5.23,0.05],[-5.08,-0.03],[-4.96,-0.14],[-4.77,-0.25],[-4.64,-0.34],[-4.51,-0.42],[-4.31,-0.51],[-4.16,-0.57],[-3.96,-0.66],[-3.82,-0.74],[-3.62,-0.82],[-3.44,-0.9],[-3.23,-0.93],[-3.04,-0.98],[-2.85,-1.05],[-2.64,-1.12],[-2.39,-1.17],[-2.17,-1.19],[-1.9,-1.25],[-1.68,-1.3],[-1.38,-1.3],[-1.14,-1.29],[-0.84,-1.35],[-0.52,-1.35],[-0.22,-1.3],[0.2,-1.32],[0.66,-1.3],[1.26,-1.23],[2.11,-1.2],[2.96,-1.15],[3.98,-1.14],[5.45,-1.31],[6.95,-1.42],[8.64,-1.41],[10.54,-1.45],[12.52,-1.38],[14.34,-1.26],[15.67,-1.24],[16.06,-1.23],[15.74,-1.2],[14.78,-1.14],[13.4,-1.04],[12.22,-1.08],[11.1,-0.99],[10.25,-0.99],[9.35,-0.97],[8.54,-1.01],[7.74,-0.95],[7.01,-0.98],[6.23,-0.93],[5.48,-0.9],[4.47,-1.03],[3.54,-1.01],[2.78,-1.0],[2.14,-0.95],[1.3,-1.04],[0.52,-1.08],[-0.15,-1.09],[-0.88,-1.12],[-1.69,-1.22],[-2.66,-1.33],[-3.54,-1.61],[-4.36,-1.94],[-4.79,-2.77],[-5.78,-3.4],[-6.91,-3.51],[-7.46,-3.34],[-5.25,-3.6],[-3.46,-3.87],[-3.17,-3.89],[-2.78,-3.84],[-3.18,-3.41],[-5.48,-1.65],[-5.62,-0.92],[-5.34,-0.54],[-4.76,-0.31],[-4.27,-0.03],[-3.71,0.29],[-3.36,0.66],[-2.92,1.09],[-2.67,1.47],[-2.39,1.81],[-2.2,2.21],[-2.02,2.34],[-1.75,2.2],[-1.64,2.16],[-1.44,2.07],[-1.29,1.96],[-1.2,1.88],[-1.08,1.83],[-0.86,1.77],[-0.74,1.76],[-0.59,1.72],[-0.41,1.68],[-0.25,1.6],[-0.19,1.53],[-0.12,1.46],[0.03,1.36],[0.1,1.26],[0.17,1.14],[0.23,1.04],[0.22,0.94],[0.22,0.84],[0.18,0.8],[0.13,0.76]];
-function screenStep(previous,current){
-  const n=Math.round(current*trailFPS);
-  const delta=tipStep[n-22];
-  if(!delta || Math.round(previous*trailFPS)!==n-1 ||
-    Math.abs(trail.duration*trailFPS-241)>.55 || !window.CSS?.supports('translate','1px 1px'))return null;
-  const a=previous/trailLength(), b=current/trailLength();
-  const [x0,y0]=trailHeadAt(a),[x1,y1]=trailHeadAt(b);
-  const w=window.innerWidth,scale=Math.max(w*.48,vh()*.98*9/16)/405;
-  // Remove the original camera pan once. The entrance rise is already
-  // shared by both canvases and remains driven by the scroll position.
-  const pan=w<720?0:w*.025*(Math.sin(b*6.1)-Math.sin(a*6.1));
-  return [pan+scale*(delta[0]-405*(x1-x0)),scale*(delta[1]-720*(y1-y0))];
+let trailFailed=false,trailRequested=false;
+function trailEntranceProgress(j,rect,h){
+  return j-.24*h/Math.max(1,rect.height-h);
 }
-function frameTrail(p,layer=trail){
-  const h=vh(),w=window.innerWidth;
-  const displayW=Math.max(w*.48,h*.98*9/16);
-  const displayH=displayW*16/9;
-  const [hx,hy]=trailHeadAt(p);
-  const targetX=w*(.51+(w<720?0:.025)*Math.sin(p*6.1));
-  const targetY=h*(-.055+trailEntry*(w<720?.61:.60));
-  const size=displayW.toFixed(2)+'px';
-  if(layer!==trail||size!==trailLastSize){
-    layer.style.setProperty('--trail-width',size);
-    if(layer===trail)trailLastSize=size;
-  }
-  layer.style.setProperty('--trail-x',(targetX-hx*displayW).toFixed(2)+'px');
-  layer.style.setProperty('--trail-y',(targetY-hy*displayH).toFixed(2)+'px');
-}
-function trailLength(){return Math.max(.01,trail.duration-.06);}
-// At reading speed, one source frame can last several display refreshes.
-// Blend adjacent, head-aligned frames without reading pixels back or
-// modifying the MP4. Keep native playback as the fallback and scrub view.
-let buffers=null,blendUnavailable=false;
-function stopBlend(){
-  if(!buffers)return;
-  trail.parentElement.classList.toggle('blending',false);
-  buffers.box.remove();
-  for(const layer of buffers.layers)layer.width=layer.height=0;
-  buffers=null;
-}
-function blendFrame(time){
-  if(blendUnavailable||reduced||!autoPlaying||trail.paused||trail.seeking||
-     trail.playbackRate>=.95||trail.readyState<2||!trail.videoWidth||
-     !window.CSS?.supports('mix-blend-mode','plus-lighter'))return;
-  try{
-    if(!buffers){
-      const box=document.createElement('div');
-      box.className='trail-blend';
-      box.setAttribute('aria-hidden','true');
-      const layers=[0,1].map(()=>{
-        const c=document.createElement('canvas');
-        c.className='trail-buffer';
-        const scale=Math.min(1,Math.max(window.innerWidth*.48,vh()*.98*9/16)*
-          (window.devicePixelRatio||1)/trail.videoWidth,1080/trail.videoWidth);
-        c.width=Math.round(trail.videoWidth*scale);
-        c.height=Math.round(trail.videoHeight*scale);
-        c.style.opacity='0';
-        box.appendChild(c);
-        return c;
-      });
-      buffers={box,layers,index:0,last:-1};
-      trail.parentElement.appendChild(box);
-    }
-    const {layers,index,last,box}=buffers;
-    const fresh=layers[index],old=layers[1-index];
-    const ctx=fresh.getContext('2d',{alpha:false});
-    ctx.drawImage(trail,0,0,fresh.width,fresh.height);
-    fresh.pose=trailFrame;
-    frameTrail(fresh.pose,fresh);
-    for(const layer of layers)for(const anim of layer.getAnimations())anim.cancel();
-    fresh.style.opacity='1';
-    old.style.opacity='0';
-    if(last>=0&&time>last&&time-last<1.6/trailFPS){
-      const ms=Math.min(200,1000*(time-last)/trail.playbackRate);
-      const step=screenStep(last,time);
-      // Translate only during the dissolve. At either endpoint the visible
-      // image is at its exact original V40 pose. No accumulated offset.
-      const key=(opacity,k)=>step ?
-        {opacity,translate:(k*step[0])+'px '+(k*step[1])+'px'} : {opacity};
-      fresh.animate([key(0,-1),key(1,0)],ms);
-      old.animate([key(1,0),key(0,1)],ms);
-    }
-    buffers.index=1-index;
-    buffers.last=time;
-    box.style.opacity=trail.style.getPropertyValue('--trail-alpha');
-    trail.parentElement.classList.toggle('blending',true);
-  }catch{
-    blendUnavailable=true;
-    stopBlend();
-  }
-}
-window.addEventListener('resize',stopBlend,{passive:true});
-function paintedTrail(time){
-  if(!Number.isFinite(trail.duration))return;
-  trailFrame=clamp(time/trailLength());
-  frameTrail(trailFrame);
-}
-if(trail.requestVideoFrameCallback){
-  function followTrail(now,meta){
-    paintedTrail(meta.mediaTime);
-    blendFrame(meta.mediaTime);
-    trail.requestVideoFrameCallback(followTrail);
-  }
-  trail.requestVideoFrameCallback(followTrail);
-}
-trail.addEventListener('seeked',()=>{
-  paintedTrail(Math.floor(trail.currentTime*trailFPS)/trailFPS);
-  // Coalesce wheel input into the newest requested frame.
-  schedule();
-});
+trail.addEventListener('seeked',schedule);
 function syncTrail(j,rect,h){
-  const active=rect.bottom>0&&rect.top<h&&j<.84;
-  const p=clamp(trailStart+j*trailSlope,trailStart,trailEnd);
-  trailEntry=smooth(clamp((j+.025)/.085));
-  if(!active||!Number.isFinite(trail.duration)||trail.duration<=0){
-    stopBlend();
+  const visible=rect.bottom>0&&rect.top<h&&j<.84;
+  if(!visible){
     if(!trail.paused)trail.pause();
     return;
   }
-  const length=trailLength(),target=p*length;
+  if(!Number.isFinite(trail.duration)||trail.duration<=0)return;
+  const usable=Math.max(.01,trail.duration-.06);
+  const target=clamp(trailStart+j*trailSlope,trailStart,trailEnd)*usable;
   const run=autoPlaying&&rect.top<=0&&!trailFailed&&!document.hidden;
   if(!run){
-    stopBlend();
     if(!trail.paused)trail.pause();
-    const frame=Math.floor(target*trailFPS);
-    // Seek inside each frame instead of on its boundary.
-    if(!trail.seeking&&Math.floor(trail.currentTime*trailFPS)!==frame){
-      trail.currentTime=(frame+.35)/trailFPS;
-    }
-  }else{
-    const track=Math.max(1,rect.height-h);
-    const rate=length*trailSlope*speedScreensPerSecond*h/track;
-    try{
-      if(Math.abs(trail.playbackRate-rate)>.0001)trail.playbackRate=rate;
-    }catch{
-      // An unusually short viewport can require a rate below browser limits.
-      trailFailed=true;
-      schedule();
-      return;
-    }
-    // Only realign after a jump, resize or prolonged stall. Steady Play
-    // uses native decoding with a single rate, independent of narration.
-    // If a browser stops reporting frames for a transparent video,
-    // return to the native element instead of holding the last canvas.
-    if(buffers&&trail.currentTime-buffers.last>.16){
-      blendUnavailable=true;
-      stopBlend();
-    }
-    if(rate>=.95)stopBlend();
-    if(!trail.seeking&&Math.abs(target-trail.currentTime)>.22){
-      stopBlend();
-      trail.currentTime=target;
-    }
-    if(trail.paused&&!trailRequested){
-      trailRequested=true;
-      trail.play().catch(err=>{
-        if(err.name!=='AbortError')trailFailed=true;
-      }).finally(()=>{trailRequested=false;schedule();});
-    }
+    if(!trail.seeking&&Math.abs(trail.currentTime-target)>.021)trail.currentTime=target;
+    return;
   }
-  if((!trail.requestVideoFrameCallback||blendUnavailable)&&!trail.seeking){
-    trailFrame=clamp(Math.floor(trail.currentTime*trailFPS)/(trailFPS*length));
+  // Native video playback for Play. Scrub only during manual reading or large jumps.
+  const rate=usable*trailSlope*speedScreensPerSecond*h/Math.max(1,rect.height-h);
+  const ramp=.055+.945*smooth(clamp(autoElapsed/1.45));
+  const desired=Math.max(.125,rate*ramp);
+  if(Math.abs(trail.playbackRate-desired)>.015||(ramp===1&&Math.abs(trail.playbackRate-rate)>.0001)){
+    try{trail.playbackRate=desired;}catch{trailFailed=true;schedule();return;}
   }
-  frameTrail(trailFrame<0?p:trailFrame);
-  if(buffers){
-    buffers.box.style.opacity=trail.style.getPropertyValue('--trail-alpha');
-    if(trailEntry<1)for(const layer of buffers.layers){
-      if(layer.pose!=null)frameTrail(layer.pose,layer);
-    }
+  if(!trail.seeking&&Math.abs(trail.currentTime-target)>.18)trail.currentTime=target;
+  if(trail.paused&&!trailRequested){
+    trailRequested=true;
+    trail.play().catch(e=>{if(e.name!=='AbortError')trailFailed=true;}).finally(()=>{trailRequested=false;schedule();});
   }
 }
 function syncScrollVideo(video,section,p,active,rateFactor=1,endPadding=.06){
@@ -1138,7 +994,6 @@ function setPlaying(playing){
     if(autoRaf)cancelAnimationFrame(autoRaf);
     autoRaf=0;autoLast=0;
     if(!manualSound)disableSound();
-    stopBlend();
     for(const v of [drop,trail,hand]){if(!v.paused)v.pause();}
   }
   schedule();
@@ -1264,11 +1119,15 @@ function render(){
   const lightBounds=light.getBoundingClientRect();
   const lightExit=smooth(clamp((lightBounds.bottom-h*.025)/(h*.21)));
   light.style.setProperty('--light-alpha',(lightReveal*lightExit).toFixed(3));
-  const rj=journey.getBoundingClientRect(),j=clamp(-rj.top/Math.max(1,rj.height-h));
-  // The wisp weakens under 'Until…' and fades before the echo.
-  // Prime a visible frame while the trail is transparent. The source is
-  // black through frame 18. Keep the approved ripple overlap.
-  const trailEntrance=smooth(clamp(j/.044));
+  const rj=journey.getBoundingClientRect();
+  // scrollTo rounds on some displays. Only recover the fractional remainder
+  // during automatic reading. Large jumps and manual scrolling stay literal.
+  const fraction=autoPlaying&&Math.abs(autoY-y)<=1?autoY-y:0;
+  const j=clamp((fraction-rj.top)/Math.max(1,rj.height-h));
+  // Clear any last glints just before the new cue on tall or wide screens.
+  const entry=trailEntranceProgress(j,rj,h);
+  drop.style.opacity=String(1-smooth(clamp((fraction-rj.top-.16*h)/(.07*h))));
+  const trailEntrance=smooth(clamp(entry/.031));
   const trailOn=trailEntrance*(1-smooth(clamp((j-.56)/.28)));
   trail.style.setProperty('--trail-alpha',trailOn.toFixed(3));
   trail.style.visibility=trailOn>.025?'visible':'hidden';
@@ -1614,12 +1473,9 @@ function page3State(){
     setHoverText(p3Storm,captionIn*(1-glassOut),reduced?0:p);
     const ink=hasScribble?glassOut*(1-eyeAlpha):0;
     scribble.style.setProperty('--scribble-alpha',ink.toFixed(3));
-    // Offset the same scroll curve by 200 ms at the default reading speed.
-    // Use the original exit unchanged, including when scrolling backwards.
-    const wordStart=fallTrack-fade+.048*stageH;
-    const wordsIn=smooth(clamp((travel-wordStart)/fade));
-    const drift=clamp((travel-wordStart)/(fade+(.86-.048)*stageH));
-    setHoverText(suddenlyCaption,hasScribble?wordsIn*(1-eyeAlpha):0,reduced?0:drift);
+    // Use the same blend for both captions, including on reverse scroll.
+    const drift=clamp((travel-fallTrack+fade)/(fade+.86*stageH));
+    setHoverText(suddenlyCaption,ink,reduced?0:drift);
     playEyeOnce(eyeAlpha,eyeExit,inView);
     if(ink>.001&&inView){
       if(scribble.paused)scribble.play().catch(()=>{});
@@ -1631,20 +1487,21 @@ function page3State(){
   }
 }
 let eyeState='ready',eyeFade=1,eyeRAF=0;
-// Start the quarter-second lead when the eye plays, not while it buffers.
+// Measure the cue in video seconds so it follows the eyelid at any speed.
+const eyeStartSeconds=1, knewDelay=1.25, knewDuration=.45;
 let knewStart=null,knewRAF=0,eyeOpacity=0;
 function updateKnew(){
-  const age=knewStart===null?0:performance.now()-knewStart;
-  const reveal=smooth(clamp((age-250)/450));
+  const age=knewStart===null?0:eyes.currentTime-knewStart;
+  const reveal=smooth(clamp((age-knewDelay)/knewDuration));
   setHoverText(knewCaption,eyeOpacity*reveal,0,0);
   // Finish the entrance even when the reader rests on this frame.
-  if(knewStart!==null&&age<700&&!knewRAF){
+  if(knewStart!==null&&age<knewDelay+knewDuration&&!eyes.paused&&!knewRAF){
     knewRAF=requestAnimationFrame(()=>{knewRAF=0;updateKnew();});
   }
 }
 eyes.addEventListener('playing',()=>{
   if(eyeState!=='playing'||knewStart!==null)return;
-  knewStart=performance.now();
+  knewStart=eyeStartSeconds;
   updateKnew();
 });
 function applyEyeAlpha(alpha){
@@ -1670,7 +1527,7 @@ function playEyeOnce(enter,exit,inView){
   if(Math.abs(eyes.playbackRate-rate)>.001)eyes.playbackRate=rate;
   if(eyeState==='ready'){
     eyeState='playing';
-    eyes.currentTime=1;
+    eyes.currentTime=eyeStartSeconds;
     eyes.play().catch(()=>{if(eyeState==='playing')eyeState='ready';});
   }
 }
