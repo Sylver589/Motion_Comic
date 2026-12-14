@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<title>Sylver Soul — Chapter 1: Void — V40</title>
+<title>Sylver Soul — Chapter 1: Void — V43</title>
 <style>
 /* The selected typeface lives in the user's own Fonts/ folder beside this HTML.
    We reference it locally, but do not redistribute font files. */
@@ -43,7 +43,7 @@
 /* Each decoded frame gets its own camera position. Add the two weighted
    images over black so the glow stays even through the short dissolve. */
 .trail-blend{position:absolute;inset:0;pointer-events:none;isolation:isolate;mix-blend-mode:screen}
-.trail-buffer{mix-blend-mode:plus-lighter}
+.trail-buffer{visibility:visible;mix-blend-mode:plus-lighter}
 .journey-stage.blending video{opacity:0}
 @media(forced-colors:active){.trail-blend{display:none}.journey-stage.blending video{opacity:var(--trail-alpha,0)}}
 /* Typesetting as the reader's changing inner monologue. Each thought has its own real scroll distance. */
@@ -339,6 +339,98 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 }
 @media(max-width:350px){.sound-toggle span{display:none}}
 .page3-crescendo.no-scribble{--scribble-tail:0svh}
+/* Keep the sticky tracks tied to the document even in a narrow viewport. */
+@media (max-width: 820px), (max-height: 540px) and (max-width: 1024px) {
+ html,body{overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ :root{
+  --guard-l:max(12px,env(safe-area-inset-left));
+  --guard-r:max(12px,env(safe-area-inset-right));
+  --guard-b:calc(10px + env(safe-area-inset-bottom));
+  --guard-t:env(safe-area-inset-top);
+ }
+ .site-nav{padding:calc(10px + var(--guard-t)) var(--guard-r) 0 var(--guard-l)}
+ .site-nav span{font-size:9px;letter-spacing:.18em}
+ .reader-actions,.sound-toggle{bottom:var(--guard-b)}
+ .reader-actions{right:var(--guard-r);gap:6px}
+ .reader-actions button,.sound-toggle{height:44px;min-width:44px;touch-action:manipulation}
+ .sound-toggle{left:var(--guard-l);justify-content:center;padding:0 11px}
+ .play-toggle{padding:0 12px;letter-spacing:.08em;white-space:nowrap}
+ .settings-panel{right:var(--guard-r);bottom:calc(54px + var(--guard-b));
+  max-height:calc(100svh - 66px - var(--guard-b) - var(--guard-t));
+  width:min(310px,calc(100vw - var(--guard-l) - var(--guard-r)))}
+ .speed-range{height:32px;margin:0}
+ .cover,.journey,.nothing,.leaf-memory{min-height:0}
+ .cover{padding:0}
+ .cover-center{transform:translateY(-5svh)}
+ .cover-series{margin-bottom:7svh;letter-spacing:.34em}
+ .cover h1{font-size:min(22vw,25svh);letter-spacing:.09em;padding-left:.09em}
+ .cover-rule{margin-top:4svh}
+ .cover-continue{bottom:calc(52px + var(--guard-b));white-space:nowrap}
+ .cover-continue:after{height:min(4svh,30px)}
+ .thought-text,.thought-comfort-top .thought-text{text-shadow:0 1px 4px #000,0 0 9px #000,0 0 20px #000}
+ .nothing p.hover-text{font-size:min(12vw,16svh);max-width:94vw}
+ .page2-silhouette-video{left:50%;top:48svh;transform:translate(-50%,-50%);width:min(106vw,59svh);height:min(106vw,59svh)}
+ .page3-shard-copy,.page3-breath-line,.page3-storm{text-wrap:balance}
+ .bookend{padding:10svh 5vw max(18svh,calc(54px + var(--guard-b)))}
+ #reread{min-height:44px}
+}
+@media(max-width:380px){.sound-toggle span{display:none}}
+@media(max-width:820px) and (orientation:portrait){
+ .impact-word{top:max(8svh,calc(32px + var(--guard-t)));font-size:min(14vw,10svh)}
+ .thought{padding-inline:7vw}
+ .thought .thought-text{max-width:84vw}
+ .thought-comfort-top .thought-text{max-width:57vw;font-size:clamp(20px,5.6vw,32px)}
+ .leaf-memory{width:100vw}
+ .leaf-memory video{object-position:40% center}
+ .hand-fixed video{width:126%;height:auto;aspect-ratio:16/9;left:-13%;top:50%;transform:translateY(-50%);object-fit:contain}
+ .hand-narration:not(.hand-narration-first){right:7vw;bottom:22%}
+ .hand-narration:not(.hand-narration-first) p{font-size:min(7.5vw,38px)}
+ .page2-question,.page2-touch-copy{max-width:86vw;font-size:clamp(21px,6vw,36px)}
+ .page2-question.first{top:17svh}
+ .page2-question.second{top:73svh}
+ .page2-touch video{width:min(150vw,137svh);left:50%;top:53%;transform:translate(-42%,-36%)}
+ .page3-breath-line.flow{width:86vw;font-size:clamp(22px,6vw,36px)}
+ .page3-shard-beat .page3-shard-stage{padding:0}
+ .page3-shard-beat:not(.languages) .page3-shard,
+ .page3-shard-beat.languages .page3-shard{width:min(95vw,57svh);top:-15svh}
+ .page3-shard-beat .page3-shard-copy,.page3-shard-beat.languages .page3-shard-copy{
+  width:88vw;font-size:clamp(20px,5.7vw,35px);line-height:1.25}
+ .page3-falling{width:min(135vw,94svh);height:auto;aspect-ratio:9/16}
+ .page3-scribble{width:126%;left:-13%}
+ .page3-eye{width:min(97vw,64svh)}
+ #p3-knew{top:75%;max-width:72vw}
+}
+@media(max-height:540px) and (max-width:1024px) and (orientation:landscape){
+ .cover-center{transform:translateY(-8svh)}
+ .cover-series{margin-bottom:4svh}
+ .cover-label{margin-bottom:5px}
+ .cover-continue{bottom:calc(4svh + env(safe-area-inset-bottom));font-size:9px;gap:4px}
+ .cover-continue:after{height:2svh}
+ .impact-word{top:12svh;font-size:15svh}
+ .thought .thought-text,.thought-comfort-top .thought-text{font-size:clamp(17px,5.4svh,26px);max-width:49vw;line-height:1.27}
+ .thought-transition .thought-text{font-size:9svh}
+ .hand-narration:not(.hand-narration-first){bottom:28%}
+ .page2-silhouette-video{width:88svh;height:88svh}
+ .page2-question,.page2-touch-copy,.page3-reveal,.page3-breath-line.flow,
+ .page3-shard-copy,.page3-shard-beat.languages .page3-shard-copy,
+ .page3-storm,.hand-narration:not(.hand-narration-first) p{font-size:clamp(18px,5.8svh,29px)}
+ .page2-question.second{top:62svh}
+ .page2-touch video{left:52%;top:54%;width:148svh;transform:translate(-36%,-36%)}
+ .page3-shard-beat:not(.languages) .page3-shard{width:min(50vw,86svh);top:0}
+ .page3-shard-beat:not(.languages) .page3-shard-copy{width:40vw}
+ .page3-shard-beat.languages .page3-shard{width:75svh;top:-14svh}
+ .page3-shard-beat.languages .page3-shard-copy{width:68vw;top:66svh}
+ .page3-eye{width:91svh}
+ .settings-panel{padding:12px 16px}
+ .settings-title,.settings-note,.volume-heading{margin-block:4px}
+ .volume-heading{padding-top:4px}
+}
+@media(max-width:620px) and (orientation:landscape){
+ .cover-continue{bottom:calc(49px + var(--guard-b));font-size:8px}
+ .cover-continue:after{display:none}
+ .cover-center{transform:translateY(-12svh)}
+ .cover h1{font-size:21svh}
+}
 </style>
 </head>
 <body>
@@ -469,7 +561,10 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 'use strict';
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const smooth=t=>t*t*(3-2*t);
-const vh=()=>window.innerHeight||800;
+// Match scroll-driven animation distances to the 100svh sticky stages.
+const viewportHeight=()=>window.innerHeight||800;
+const storyStage=document.querySelector('.journey-stage');
+const vh=()=>storyStage.offsetHeight||viewportHeight();
 const impact=document.getElementById('impact');
 const drop=document.getElementById('drop');
 const light=document.getElementById('light-word');
@@ -590,6 +685,22 @@ const trailFPS=24;
 const trailStart=.065/.92+.018,trailEnd=(.84+.065)/.92;
 const trailSlope=(trailEnd-trailStart)/.84;
 let trailFrame=-1,trailEntry=0,trailFailed=false,trailRequested=false;
+// Local optical displacement of the bright tip in trail.mp4, measured on
+// 405 x 720 frames. First pair is frame 21 -> 22. Used only between poses.
+const tipStep=[[-0.13,35.21],[-0.22,28.25],[-0.11,21.65],[0.23,18.08],[0.45,17.12],[0.66,15.75],[0.85,14.49],[1.07,13.36],[1.2,12.34],[1.34,11.39],[1.44,10.5],[1.52,9.73],[1.6,9.02],[1.62,8.21],[1.68,7.45],[1.72,6.83],[1.74,6.34],[1.76,5.93],[1.82,5.51],[1.9,5.13],[1.9,4.78],[2.07,4.53],[2.15,4.3],[2.17,4.13],[2.2,3.96],[2.21,3.84],[2.26,3.73],[2.39,3.68],[2.64,3.62],[2.91,3.6],[3.24,3.6],[3.54,3.6],[3.76,3.67],[3.84,3.73],[4.03,3.89],[4.03,4.06],[3.6,4.27],[3.35,4.72],[3.2,5.27],[2.74,5.32],[2.16,5.31],[1.46,6.28],[0.66,7.73],[-0.24,7.61],[-1.22,7.66],[-2.26,7.33],[-3.06,6.71],[-3.81,6.08],[-4.77,5.57],[-5.58,5.27],[-6.07,4.93],[-6.31,4.34],[-6.46,3.97],[-6.57,3.56],[-6.57,3.15],[-6.57,2.87],[-6.55,2.62],[-6.49,2.44],[-6.44,2.17],[-6.38,1.96],[-6.3,1.67],[-6.22,1.5],[-6.14,1.26],[-6.05,1.07],[-5.94,0.89],[-5.84,0.7],[-5.69,0.54],[-5.61,0.42],[-5.45,0.29],[-5.34,0.18],[-5.23,0.05],[-5.08,-0.03],[-4.96,-0.14],[-4.77,-0.25],[-4.64,-0.34],[-4.51,-0.42],[-4.31,-0.51],[-4.16,-0.57],[-3.96,-0.66],[-3.82,-0.74],[-3.62,-0.82],[-3.44,-0.9],[-3.23,-0.93],[-3.04,-0.98],[-2.85,-1.05],[-2.64,-1.12],[-2.39,-1.17],[-2.17,-1.19],[-1.9,-1.25],[-1.68,-1.3],[-1.38,-1.3],[-1.14,-1.29],[-0.84,-1.35],[-0.52,-1.35],[-0.22,-1.3],[0.2,-1.32],[0.66,-1.3],[1.26,-1.23],[2.11,-1.2],[2.96,-1.15],[3.98,-1.14],[5.45,-1.31],[6.95,-1.42],[8.64,-1.41],[10.54,-1.45],[12.52,-1.38],[14.34,-1.26],[15.67,-1.24],[16.06,-1.23],[15.74,-1.2],[14.78,-1.14],[13.4,-1.04],[12.22,-1.08],[11.1,-0.99],[10.25,-0.99],[9.35,-0.97],[8.54,-1.01],[7.74,-0.95],[7.01,-0.98],[6.23,-0.93],[5.48,-0.9],[4.47,-1.03],[3.54,-1.01],[2.78,-1.0],[2.14,-0.95],[1.3,-1.04],[0.52,-1.08],[-0.15,-1.09],[-0.88,-1.12],[-1.69,-1.22],[-2.66,-1.33],[-3.54,-1.61],[-4.36,-1.94],[-4.79,-2.77],[-5.78,-3.4],[-6.91,-3.51],[-7.46,-3.34],[-5.25,-3.6],[-3.46,-3.87],[-3.17,-3.89],[-2.78,-3.84],[-3.18,-3.41],[-5.48,-1.65],[-5.62,-0.92],[-5.34,-0.54],[-4.76,-0.31],[-4.27,-0.03],[-3.71,0.29],[-3.36,0.66],[-2.92,1.09],[-2.67,1.47],[-2.39,1.81],[-2.2,2.21],[-2.02,2.34],[-1.75,2.2],[-1.64,2.16],[-1.44,2.07],[-1.29,1.96],[-1.2,1.88],[-1.08,1.83],[-0.86,1.77],[-0.74,1.76],[-0.59,1.72],[-0.41,1.68],[-0.25,1.6],[-0.19,1.53],[-0.12,1.46],[0.03,1.36],[0.1,1.26],[0.17,1.14],[0.23,1.04],[0.22,0.94],[0.22,0.84],[0.18,0.8],[0.13,0.76]];
+function screenStep(previous,current){
+  const n=Math.round(current*trailFPS);
+  const delta=tipStep[n-22];
+  if(!delta || Math.round(previous*trailFPS)!==n-1 ||
+    Math.abs(trail.duration*trailFPS-241)>.55 || !window.CSS?.supports('translate','1px 1px'))return null;
+  const a=previous/trailLength(), b=current/trailLength();
+  const [x0,y0]=trailHeadAt(a),[x1,y1]=trailHeadAt(b);
+  const w=window.innerWidth,scale=Math.max(w*.48,vh()*.98*9/16)/405;
+  // Remove the original camera pan once. The entrance rise is already
+  // shared by both canvases and remains driven by the scroll position.
+  const pan=w<720?0:w*.025*(Math.sin(b*6.1)-Math.sin(a*6.1));
+  return [pan+scale*(delta[0]-405*(x1-x0)),scale*(delta[1]-720*(y1-y0))];
+}
 function frameTrail(p,layer=trail){
   const h=vh(),w=window.innerWidth;
   const displayW=Math.max(w*.48,h*.98*9/16);
@@ -650,9 +761,14 @@ function blendFrame(time){
     fresh.style.opacity='1';
     old.style.opacity='0';
     if(last>=0&&time>last&&time-last<1.6/trailFPS){
-      const ms=Math.min(125,850/(trailFPS*trail.playbackRate));
-      fresh.animate([{opacity:0},{opacity:1}],ms);
-      old.animate([{opacity:1},{opacity:0}],ms);
+      const ms=Math.min(200,1000*(time-last)/trail.playbackRate);
+      const step=screenStep(last,time);
+      // Translate only during the dissolve. At either endpoint the visible
+      // image is at its exact original V40 pose. No accumulated offset.
+      const key=(opacity,k)=>step ?
+        {opacity,translate:(k*step[0])+'px '+(k*step[1])+'px'} : {opacity};
+      fresh.animate([key(0,-1),key(1,0)],ms);
+      old.animate([key(1,0),key(0,1)],ms);
     }
     buffers.index=1-index;
     buffers.last=time;
@@ -977,7 +1093,7 @@ if(drop.requestVideoFrameCallback){
 function scorePosition(dropP,journeyP,handP){
   if(!score||!soundOn)return;
   const h=vh(),end=bookend.getBoundingClientRect().top;
-  if(end<=1){manualSound=false;disableSound();return;}
+  if(end<=1+Math.max(0,viewportHeight()-h)){manualSound=false;disableSound();return;}
   const eye=endingTiming().eyeAlpha>.5;
   const change=anchorMid(flowLine)<h*.84;
   // Stay silent until the rendered ripple. A reader who starts beyond
@@ -1011,7 +1127,7 @@ function setPlaying(playing){
   playButton.setAttribute('aria-label',playing?'Pause automatic scrolling':'Play automatic scrolling');
   if(playing){
     trailFailed=false;
-    if(window.scrollY>=document.documentElement.scrollHeight-vh()-12){
+    if(window.scrollY>=document.documentElement.scrollHeight-viewportHeight()-12){
       resetOpening();
       window.scrollTo({top:0,behavior:'instant'});
     }
@@ -1036,7 +1152,7 @@ function stepAuto(ts){
   const acceleration=.055+.945*smooth(clamp(autoElapsed/1.45));
   // Keep autoplay continuous. Text readability comes from wider entrance/exit
   // windows, never from throttling the animation or scroll clock.
-  const end=Math.max(0,document.documentElement.scrollHeight-vh());
+  const end=Math.max(0,document.documentElement.scrollHeight-viewportHeight());
   const next=Math.min(end,autoY+speedScreensPerSecond*vh()*delta*acceleration);
   autoY=next; // Keep fractional pixels on high refresh rate screens.
   window.scrollTo(0,next);
@@ -1064,24 +1180,27 @@ function initFullscreen(){
   const message=document.getElementById('fullscreen-message');
   const enter=root.requestFullscreen||root.webkitRequestFullscreen;
   const leave=document.exitFullscreen||document.webkitExitFullscreen;
-  if(!enter||!leave||(document.fullscreenEnabled??document.webkitFullscreenEnabled)===false)return;
+  const supported=enter&&leave&&(document.fullscreenEnabled??document.webkitFullscreenEnabled)!==false;
   const active=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
-  toggle.hidden=false;
-  let timer,oldHeight=vh(),oldRange=Math.max(1,root.scrollHeight-oldHeight);
+  if(supported)toggle.hidden=false;
+  let timer,oldHeight=vh(),oldRange=Math.max(1,root.scrollHeight-viewportHeight());
   let fraction=window.scrollY/oldRange,wasFull=active(),transition=false;
   // Fullscreen events and resize can arrive in either order. Avoid seeking
   // the story for ordinary phone toolbar changes or window resizing.
   window.addEventListener('scroll',()=>{
     if(vh()===oldHeight&&active()===wasFull)fraction=window.scrollY/oldRange;
   },{passive:true});
+  let portrait=window.innerWidth<=vh();
   function resizeReader(){
-    const range=Math.max(1,root.scrollHeight-vh());
+    const rotated=portrait!==(window.innerWidth<=vh());
+    portrait=window.innerWidth<=vh();
+    const range=Math.max(1,root.scrollHeight-viewportHeight());
     if(active()!==wasFull){
       wasFull=active();
       transition=true;
       setTimeout(()=>{transition=false;},500);
     }
-    if(transition && vh()!==oldHeight && Math.abs(range-oldRange)>1){
+    if((rotated||transition) && Math.abs(range-oldRange)>1){
       autoY=clamp(fraction)*range;
       window.scrollTo(0,autoY);
     }
@@ -1089,6 +1208,7 @@ function initFullscreen(){
     fraction=window.scrollY/range;
   }
   window.addEventListener('resize',resizeReader,{passive:true});
+  if(!supported)return;
   function sync(){
     resizeReader();
     const full=active();
@@ -1128,7 +1248,7 @@ function setHoverText(el,alpha,p,dy=-p*19){
 function render(){
   request=0;
 
-  const h=vh(),y=window.scrollY,max=Math.max(1,document.documentElement.scrollHeight-h);
+  const h=vh(),y=window.scrollY,max=Math.max(1,document.documentElement.scrollHeight-viewportHeight());
   progress.style.width=(100*y/max).toFixed(3)+'%';
   navigation.style.setProperty('--nav-opacity',y>h*.72?'.87':'0');
   const ri=impact.getBoundingClientRect();
@@ -1433,7 +1553,12 @@ function sceneNarration(el,p,track,alpha,limit){
   const base=el.offsetTop+el.offsetHeight/2;
   const drift=el.getAttribute('data-drift');
   let dy=0;
-  if(drift!=null&&Number.isFinite(Number(drift))){
+  const narrow=window.innerWidth<=820 && window.innerWidth<=h;
+  const short=window.innerWidth<=1024 && h<=540 && window.innerWidth>h;
+  if(narrow || (short && drift==null)){
+    const span=Math.min(track*.15,h*(narrow?.18:.10));
+    dy=h*(narrow?.69:.665)-base+(reduced?0:(.5-p)*span);
+  }else if(drift!=null&&Number.isFinite(Number(drift))){
     // An adjustable, short rise centred on the shard's midpoint.
     const span=Math.min(track*Number(drift),.20*h);
     dy=h*.5-base+(reduced?0:(.5-p)*span);
